@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# private content source (contains references and job-search data; never commit)
+Arya_Jay_Wadhwani_Master_Profile.md
+
+# local tooling caches (npm, playwright browsers, screenshots)
+/.cache

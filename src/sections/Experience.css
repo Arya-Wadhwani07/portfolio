@@ -1,0 +1,137 @@
+.xp-wrap {
+  position: relative;
+  --rail-x: 210px;
+}
+.xp {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+}
+.xp-rail {
+  position: absolute;
+  left: var(--rail-x);
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.xp-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  width: 2px;
+  margin-left: -0.5px;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+.xp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--rail-x) - 32px) minmax(0, 1fr);
+  gap: 64px;
+}
+.xp-dot {
+  position: absolute;
+  left: calc(var(--rail-x) - 6px);
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  transition: border-color 0.5s var(--ease) 0.2s, background-color 0.5s var(--ease) 0.2s;
+}
+.xp-item.is-in .xp-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.xp-when {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+}
+.xp-period {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.xp-place {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.xp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.xp-role {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.xp-at {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+}
+.xp-company {
+  color: var(--accent-ink);
+}
+.xp-summary {
+  margin-top: 10px;
+  color: var(--ink-2);
+  max-width: 46rem;
+}
+.xp-points {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  max-width: 48rem;
+}
+.xp-points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.xp-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+.xp-points strong.hl {
+  color: var(--ink);
+}
+.xp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .xp-wrap {
+    --rail-x: 6px;
+  }
+  .xp-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-left: 32px;
+  }
+  .xp-when {
+    text-align: left;
+    flex-direction: row;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}

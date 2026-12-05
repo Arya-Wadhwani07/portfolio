@@ -1,17 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#02020a" />
-    <meta name="description" content="Arya Wadhwani — Software Engineer, AI Builder, USC MS CS" />
-    <title>Arya Wadhwani | Portfolio</title>
+    <title>Arya Wadhwani | Software Engineer</title>
+    <meta
+      name="description"
+      content="Arya Wadhwani: software engineer (ex-HPE, MS CS at USC) building backend systems and multi-agent AI. Break a storage cluster in the hero, then see what I've shipped."
+    />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="canonical" href="https://arya-wadhwani07.github.io/portfolio/" />
+
+    <!-- Link previews (LinkedIn, Slack, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://arya-wadhwani07.github.io/portfolio/" />
+    <meta property="og:title" content="Arya Wadhwani | I break systems on purpose, so I can build ones that don't." />
+    <meta property="og:description" content="Ex-HPE software engineer, MS CS at USC. Backend systems, multi-agent RAG and an interactive storage cluster you can break." />
+    <meta property="og:image" content="https://arya-wadhwani07.github.io/portfolio/arya_potrait.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Set theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      Arya Wadhwani, software engineer. Email arya.wadhwani@gmail.com. This site needs JavaScript for its interactive parts.
+    </noscript>
     <div id="root"></div>
   </body>
 </html>
