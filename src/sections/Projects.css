@@ -1,0 +1,291 @@
+/* ── Spotlight ───────────────────────────── */
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 48px);
+  margin-bottom: 28px;
+}
+.spot-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.spot-title {
+  margin-top: 22px;
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.spot-tagline {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+.spot-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 28px 0 0;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+}
+.spot-stats div {
+  padding: 14px 0;
+}
+.spot-stats div + div {
+  padding-left: 16px;
+  border-left: 1px dashed var(--line-strong);
+}
+.spot-stats dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.spot-stats dd {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.spot-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+}
+.spot-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+/* ── Agent trace ─────────────────────────── */
+.trace {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+.trace-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+.trace-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.trace-edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  transition: stroke 0.3s;
+}
+.trace-edge.is-done {
+  stroke: var(--ink-2);
+  stroke-dasharray: none;
+  opacity: 0.55;
+}
+.trace-edge.is-active {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  animation: trace-flow 0.6s linear infinite;
+}
+@keyframes trace-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.trace-packet {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+.trace-node rect {
+  fill: var(--bg-elev);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  transition: fill 0.35s, stroke 0.35s;
+}
+.trace-node text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--muted);
+  transition: fill 0.35s;
+}
+.trace-node.is-lit rect {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 14%, var(--bg-elev));
+}
+.trace-node.is-lit text {
+  fill: var(--ink);
+}
+.trace-node.is-you rect {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.trace-node.is-you text {
+  fill: var(--bg);
+}
+.trace-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.trace-run:disabled {
+  cursor: progress;
+  opacity: 0.85;
+  transform: none;
+}
+.trace-log {
+  flex: 1 1 240px;
+  min-height: 3em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.trace-log-prompt {
+  color: var(--accent-ink);
+}
+
+/* ── Project grid ────────────────────────── */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.pgrid-item,
+.pgrid-item > .fc {
+  height: 100%;
+}
+.gh-card {
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.gh-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.gh-card-icon {
+  width: 34px;
+  height: 34px;
+}
+.gh-card-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.gh-card-title .serif {
+  color: var(--accent);
+}
+.gh-card-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+.gh-card-cta svg {
+  width: 13px;
+  height: 13px;
+}
+.more {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.more-head {
+  margin-bottom: 18px;
+}
+.more-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+}
+.more-list li {
+  padding: 16px 0;
+  border-top: 1px dashed var(--line-strong);
+}
+.more-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.more-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+a.more-title:hover {
+  color: var(--accent-ink);
+}
+.more-title svg {
+  width: 13px;
+  height: 13px;
+}
+.more-date {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+.more-list p {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .spot {
+    grid-template-columns: 1fr;
+  }
+  .pgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1080px) {
+  .more-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .trace-svg {
+    min-width: 620px;
+  }
+  .pgrid,
+  .more-list {
+    grid-template-columns: 1fr;
+  }
+  .spot-stats dd {
+    font-size: 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-edge.is-active {
+    animation: none;
+  }
+}

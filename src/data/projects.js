@@ -1,0 +1,150 @@
+// Featured projects are shown as flip cards; "more" projects as a compact list.
+// metric = the one number a recruiter should remember.
+
+const GH = "https://github.com/Arya-Wadhwani07";
+
+export const featuredProjects = [
+  {
+    id: "book-companion",
+    title: "Book Companion",
+    kind: "Agentic AI · RAG",
+    date: "Oct 2026",
+    tagline: "A reading companion that answers questions about a book with citations and never spoils the ending.",
+    metric: { value: "0.872", label: "RAGAS faithfulness" },
+    stats: [
+      ["Faithfulness", "0.872"],
+      ["Context recall", "0.889"],
+      ["Offline tests", "173"],
+    ],
+    statsNote: "RAGAS scores on a fixed set of 9 evaluation questions.",
+    how: [
+      "A LangGraph supervisor sends each question to Research, Summary and Data agents, then a synthesis step merges their work.",
+      "Searches 864 Pinecone chunks across 8 public-domain books plus uploaded PDFs, with Tavily web search through MCP.",
+      "Checks every citation on the server, after catching the model inventing chunk IDs in live testing. Also guards against prompt injection and rate-limits each user.",
+      "Streams answers from FastAPI on Cloud Run. GitHub Actions deploys by digest and rolls back automatically, backed by 173 offline tests.",
+    ],
+    stack: ["LangGraph", "Pinecone", "MCP", "RAG", "FastAPI", "Python", "Google Cloud Run", "Firestore", "Docker", "GitHub Actions", "OpenAI API"],
+    links: { live: "https://book-companion-a6lyssed7q-uw.a.run.app", code: `${GH}/book_reader` },
+  },
+  {
+    id: "launchname",
+    title: "LaunchName",
+    kind: "Full Stack · AI",
+    date: "Jul - Aug 2026",
+    award: "Top 20 · DevNetwork Hackathon 2026",
+    tagline: "Type one sentence about your idea and get a brand, a registered domain and working DNS.",
+    metric: { value: "8", label: "DNS record types validated" },
+    how: [
+      "Connects the Claude API to name.com's Core API for branding, domain registration and DNS setup.",
+      "Validates every API route with Zod, and runs Playwright end-to-end tests against the live APIs.",
+      "Sends every request through one server-only function, with a sandbox/production double gate and idempotency keys.",
+      "Fixed a .ai domain bug by reading minimum registration years from name.com's requirements endpoint.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Material UI", "Zod", "Playwright", "Anthropic API"],
+    links: { live: "https://launch-name.vercel.app/" },
+  },
+  {
+    id: "coursework-studio",
+    title: "Coursework Studio",
+    kind: "Agents · MCP",
+    date: "2026",
+    tagline: "One agent that works with seven MCP tool servers, packaged as a deployable web service.",
+    metric: { value: "93%", label: "test coverage, 123 tests" },
+    how: [
+      "A LangGraph and LangChain agent that coordinates 7 MCP servers.",
+      "FastAPI and Pydantic service with memory that lasts through a session.",
+      "Containerized with Docker and deployed on Google Cloud Run.",
+    ],
+    stack: ["LangGraph", "LangChain", "MCP", "FastAPI", "Python", "Docker", "Google Cloud Run"],
+    links: { live: "https://coursework-studio-252917810263.us-west1.run.app/", code: `${GH}/CSCI599` },
+  },
+  {
+    id: "bert-claims",
+    title: "Scientific Claim Verification",
+    kind: "NLP Research",
+    date: "2026",
+    tagline: "Teaching BERT to check scientific claims by reasoning, not by spotting telltale words.",
+    metric: { value: "0.37 → 0.88", label: "recall on the hardest class" },
+    how: [
+      "Fine-tuned BERT across 4 scientific fact-checking datasets, including HealthVer and SciFact.",
+      "Reached 79.5% accuracy and 0.80 macro F1.",
+      "Class weighting, temperature calibration and masking cut calibration error by up to 0.066.",
+      "Research on shortcut learning: models scoring well by spotting surface words instead of understanding the claim.",
+    ],
+    stack: ["Python", "BERT / Transformers", "scikit-learn"],
+    links: {},
+  },
+  {
+    id: "baseline",
+    title: "Baseline",
+    kind: "Mobile · Backend",
+    date: "Jan - May 2026",
+    tagline: "A habit-tracking iOS app built by a 10-person team, where I led the backend and project management.",
+    metric: { value: "5", label: "layer microservice architecture" },
+    how: [
+      "Designed the service layers, including an API gateway, business logic and AI orchestration.",
+      "Dual data layer with PostgreSQL and Redis.",
+      "Containerized with Docker and orchestrated with Kubernetes.",
+      "Ran planning and delivery for a 10-person team.",
+    ],
+    stack: ["React Native", "TypeScript", "Node.js", "Flask", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
+    links: {},
+  },
+  {
+    id: "astra",
+    title: "AStra",
+    kind: "Marketplace",
+    date: "Sep - Oct 2026",
+    award: "Top 10 · Replit x Origin Hackathon",
+    tagline: "A creator marketplace, designed, built and deployed over a hackathon weekend.",
+    metric: { value: "Top 10", label: "Replit x Origin Weekend Hackathon" },
+    how: [
+      "React and TypeScript front end with a MongoDB data layer.",
+      "Deployed on Vercel.",
+      "Built quickly with AI coding tools (Codex and Replit).",
+    ],
+    stack: ["React", "TypeScript", "MongoDB", "Replit", "Codex"],
+    links: { live: "https://a-stra.vercel.app/" },
+  },
+];
+
+export const moreProjects = [
+  {
+    title: "Review Sentiment Classifier",
+    note: "91.3% with logistic regression on 200K reviews. A bigram language model cut perplexity from 595.8 to 240.6.",
+    stack: ["Python", "scikit-learn", "NLTK", "pandas"],
+    date: "2026",
+  },
+  {
+    title: "Sahayata",
+    note: "Emergency triage app with NLP prioritization. Handles 100+ concurrent users and 500+ requests per hour.",
+    stack: ["Python", "Flask", "Node.js", "React"],
+    date: "2023",
+    link: `${GH}/dev-swe-emergencyresponse`,
+  },
+  {
+    title: "Parallel Roulette Simulator",
+    note: "Parallel simulation in C with OpenMP, built by a team of 4.",
+    stack: ["C"],
+    date: "2023",
+  },
+  {
+    title: "Life-E-Line",
+    note: "Organ-donation coordination service, load-tested at 1,000+ requests per second.",
+    stack: ["Node.js", "Express", "MongoDB"],
+    date: "2022",
+  },
+  {
+    title: "EZBUY",
+    note: "Price comparison tool that scrapes Amazon and Flipkart in real time.",
+    stack: ["Python", "Flask"],
+    date: "2021",
+    link: `${GH}/EZBUY`,
+  },
+  {
+    title: "Paper Reproducibility Auditor",
+    note: "In progress: pulls ML papers from arXiv, checks them against a reproducibility checklist and scores how complete they are.",
+    stack: ["Python"],
+    date: "Now",
+  },
+];
