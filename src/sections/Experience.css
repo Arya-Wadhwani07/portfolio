@@ -119,7 +119,93 @@
   margin-top: 18px;
 }
 
+/* HPE "Inside the test lab" panel */
+.lab {
+  margin-top: 20px;
+  max-width: 48rem;
+  padding: 0;
+  overflow: hidden;
+}
+.lab summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s;
+}
+.lab summary::-webkit-details-marker {
+  display: none;
+}
+.lab summary::before {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
+  width: 12px;
+  transition: transform 0.3s var(--ease);
+}
+.lab[open] summary::before {
+  content: "−";
+}
+.lab summary:hover {
+  background: var(--accent-soft);
+}
+.lab-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lab-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.lab-grid {
+  margin: 0;
+  padding: 4px 22px 18px;
+  display: grid;
+  animation: lab-open 0.4s var(--ease);
+}
+.lab-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--line-strong);
+}
+.lab-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 4px;
+}
+.lab-row dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lab-item {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  background: var(--bg);
+}
+@keyframes lab-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 @media (max-width: 760px) {
+  .lab-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
   .xp-wrap {
     --rail-x: 6px;
   }

@@ -17,6 +17,16 @@ export const experience = [
       "Cut documentation search time **about 36%** with a GPT-3.5 RAG chatbot that answers in **under 1.2 s**.",
     ],
     stack: ["Python", "C", "REST APIs", "Linux", "Kubernetes", "RAG", "OpenAI API"],
+    // Shown in an expandable "Inside the test lab" panel.
+    lab: [
+      ["Cluster sizes", ["2-node", "3-node", "4-node", "8-node", "Switched", "Switchless"]],
+      ["Enclosures", ["1 JBOF", "2 JBOF", "4 JBOF"]],
+      ["Protocols", ["SCSI", "iSCSI", "Fibre Channel", "NVMe over TCP"]],
+      ["Failures injected", ["Drives", "Enclosures", "Memory (DIMM)", "Nodes", "Cables", "Switches", "Motherboard battery"]],
+      ["Recovery paths tested", ["Node and JBOF failover", "Chunklet relocation", "Shadow copy", "Deep copy", "Controller takeover"]],
+      ["Hardware", ["Marvell NICs", "Broadcom NICs", "4 NVMe over TCP cards"]],
+      ["Releases", ["R3, R4, R5 and R6 beta testing"]],
+    ],
   },
   {
     company: "Workflo",

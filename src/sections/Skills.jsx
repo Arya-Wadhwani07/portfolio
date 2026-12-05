@@ -17,7 +17,7 @@ export default function Skills() {
     <section id="skills" className="section skills" aria-labelledby="skills-title">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">03 / Skills</span>
+          <span className="eyebrow">04 / Skills</span>
           <h2 id="skills-title" className="section-title">
             The <span className="serif">toolbox</span>, with receipts.
           </h2>

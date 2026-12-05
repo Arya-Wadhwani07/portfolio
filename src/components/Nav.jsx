@@ -5,10 +5,10 @@ import { profile } from "../data/profile";
 import "./Nav.css";
 
 export const SECTIONS = [
+  { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 

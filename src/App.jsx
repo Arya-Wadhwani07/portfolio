@@ -40,10 +40,10 @@ export default function App() {
         <Hero />
         <Ticker items={ticker} />
         <Impact />
+        <About />
         <Experience />
         <Projects />
         <Skills />
-        <About />
         <Highlights />
         <Contact />
       </main>

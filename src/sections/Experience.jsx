@@ -13,7 +13,7 @@ export default function Experience() {
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">01 / Work</span>
+          <span className="eyebrow">02 / Work</span>
           <h2 id="work-title" className="section-title">
             Where I've <span className="serif">built</span>.
           </h2>
@@ -47,6 +47,28 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
+                )}
+                {e.lab && (
+                  <details className="lab sheet">
+                    <summary>
+                      <span className="lab-title">Inside the test lab</span>
+                      <span className="lab-hint">What I actually broke, and how it recovered</span>
+                    </summary>
+                    <dl className="lab-grid">
+                      {e.lab.map(([label, items]) => (
+                        <div key={label} className="lab-row">
+                          <dt>{label}</dt>
+                          <dd>
+                            {items.map((it) => (
+                              <span key={it} className="lab-item">
+                                {it}
+                              </span>
+                            ))}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </details>
                 )}
                 <ul className="xp-stack" aria-label="Tools used">
                   {e.stack.map((s) => (
