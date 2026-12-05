@@ -124,7 +124,7 @@
     --rail-x: 6px;
   }
   .xp-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding-left: 32px;
   }

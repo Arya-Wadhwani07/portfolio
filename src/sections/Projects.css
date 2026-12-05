@@ -261,7 +261,7 @@ a.more-title:hover {
 
 @media (max-width: 1080px) {
   .spot {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .pgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -278,7 +278,7 @@ a.more-title:hover {
   }
   .pgrid,
   .more-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .spot-stats dd {
     font-size: 1.6rem;

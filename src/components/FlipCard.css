@@ -79,7 +79,8 @@
 
 .fc-meta {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;

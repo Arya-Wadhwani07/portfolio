@@ -153,11 +153,16 @@
 
 @media (max-width: 980px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 480px) {
   .hero-facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-status {
+    border-radius: 14px;
+    font-size: 0.66rem;
+    line-height: 1.5;
   }
 }

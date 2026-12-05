@@ -141,7 +141,7 @@
 }
 @media (max-width: 900px) {
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .receipt {
     position: static;
