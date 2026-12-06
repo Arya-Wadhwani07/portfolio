@@ -219,8 +219,8 @@
 }
 .more-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
 }
 .more-list li {
   padding: 16px 0;
@@ -264,11 +264,6 @@ a.more-title:hover {
     grid-template-columns: minmax(0, 1fr);
   }
   .pgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 1080px) {
-  .more-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

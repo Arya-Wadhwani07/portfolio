@@ -13,7 +13,7 @@ export default function Projects() {
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">02 / Projects</span>
+          <span className="eyebrow">03 / Projects</span>
           <h2 id="projects-title" className="section-title">
             Things I've <span className="serif">shipped</span> lately.
           </h2>

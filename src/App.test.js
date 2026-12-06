@@ -15,6 +15,16 @@ test("renders the hero and every section", () => {
   });
 });
 
+test("About comes right after the hero, and HPE has an expandable test-lab panel", () => {
+  render(<App />);
+  const ids = [...document.querySelectorAll("main > section[id]")].map((s) => s.id);
+  expect(ids.slice(0, 3)).toEqual(["top", "about", "work"]);
+  const lab = screen.getByText("Inside the test lab").closest("details");
+  expect(lab).not.toHaveAttribute("open");
+  expect(within(lab).getByText("Chunklet relocation")).toBeInTheDocument();
+  expect(screen.getByText(/References from HPE engineering leadership/)).toBeInTheDocument();
+});
+
 test("clicking a cluster node fails it and logs the recovery", () => {
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: /^N01, healthy/ }));

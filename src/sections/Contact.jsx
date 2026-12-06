@@ -65,6 +65,10 @@ export default function Contact() {
             </a>
           </li>
         </Reveal>
+
+        <Reveal as="p" delay={240} className="contact-refs">
+          {profile.contact.references}
+        </Reveal>
       </div>
 
       <footer className="container">

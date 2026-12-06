@@ -25,6 +25,7 @@ export const profile = {
     lead: "Let's build something that",
     emphasis: "doesn't break.",
     sub: "Hiring for 2027 new-grad software, backend or AI roles? Or building something ambitious? My inbox is open.",
+    references: "References from HPE engineering leadership and from Workflo are available on request.",
   },
   email: "arya.wadhwani@gmail.com",
   phone: { display: "+1 213 296 4961", href: "tel:+12132964961" },
@@ -34,7 +35,7 @@ export const profile = {
     resume:
       "https://drive.google.com/file/d/1Er4ewXISSRqp9cs5oCefVDtgGLfcqAPH/view?usp=sharing",
   },
-  languages: ["English", "Hindi", "Marathi", "Sindhi"],
+  languages: "English, Hindi, Marathi, Sindhi, and basic German",
 };
 
 export const about = {

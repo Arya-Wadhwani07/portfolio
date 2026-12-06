@@ -7,7 +7,7 @@ export default function About() {
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">04 / About</span>
+          <span className="eyebrow">01 / About</span>
           <h2 id="about-title" className="section-title">
             {about.title.lead} <span className="serif">{about.title.emphasis}</span> {about.title.tail}
           </h2>
@@ -49,7 +49,7 @@ export default function About() {
                 ))}
                 <div>
                   <dt>Speaks</dt>
-                  <dd>{profile.languages.join(", ")}</dd>
+                  <dd>{profile.languages}</dd>
                 </div>
               </dl>
             </Reveal>
